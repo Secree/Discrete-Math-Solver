@@ -1,0 +1,127 @@
+import tkinter as tk
+from tkinter import ttk
+import OneForAll as deku
+
+
+class MHA:
+# self.root window
+
+    def __init__(self):
+        self.root = tk.Tk()
+        self.root.geometry('1000x600')
+        self.root.configure(bg='#ADD8E6')
+        self.root.resizable(False, False)
+        self.root.title('JJ')
+        self.title = tk.Label()
+        self.title2 = tk.Label()
+        self.title2 = tk.Label()
+        self.button1 = tk.Label()
+        self.button2 = tk.Label()
+        self.button3 = tk.Label()
+        self.button4 = tk.Label()
+        self.exit_button = tk.Label()
+        self.is_running = False
+
+
+    def menu(self):
+        self.title = tk.Label(self.root, text="Welcome to our GUI, J&J", font=('Courier', 30),bg='#ADD8E6')
+        self.title.pack(padx=30,pady =30)
+
+        self.title2 = tk.Label(self.root,text='"A Project in OOP & DM"', font=('Raleway',10), bg='#ADD8E6')
+        self.title2.pack()
+
+        self.title3 = tk.Label(self.root, text="Choose What You Want:", font=('Courier', 20),bg='#ADD8E6')
+        self.title3.pack(padx=30,pady =30)
+
+        self.button1 = tk.Button(self.root, text="Cramer's Rule",
+                            height = 3,
+                            width=40,
+                            font=("Playfair", 13),
+                            bg='#ADD8E6')
+
+        self.button1.pack()
+
+        self.button2 = tk.Button(self.root, text="Permutation & Combination",
+                            height = 3,
+                            width=40,
+                            font=("Playfair", 13),
+                            bg='#ADD8E6')
+        self.button2.pack()
+
+        self.button3 = tk.Button(self.root, text="Game of Probability",
+                            height = 3, width=40,
+                            font=("Playfair", 13),
+                            bg='#ADD8E6',
+                            command=lambda: self.coin() and deku.coin_game())
+        self.button3.pack()
+
+        self.button4 = tk.Button(self.root, text="Linear Function and Discrete Time Signals",
+                            height = 3,
+                            width=40,
+                            font=("Playfair", 13),
+                            bg='#ADD8E6')
+        self.button4.pack()
+
+
+        self.exit_button = tk.Button(self.root, text= "Exit",
+                                height= 1,
+                                width= 8,
+                                bg='#ADD8E6',
+                                command=lambda : self.root.quit())
+        self.exit_button.pack(ipadx = 5, ipady=5, expand=True)
+
+        self.back_button = tk.Button(self.root, text="Back",
+                                     height=1,
+                                     width=8,
+                                     bg='#ADD8E6',
+                                     command=lambda: self.back())
+        self.back_button.pack(ipadx=5, ipady=5, expand=True)
+        self.back_button.pack_forget()
+        self.back_button.place(relx=0.9,rely=0.9, anchor="center")
+
+        self.start_mainloop()
+
+    def start_mainloop(self):
+        if not self.is_running:
+            self.is_running = True
+            self.root.after(100, self.check_mainloop)  # Check the mainloop status periodically
+            self.root.mainloop()
+
+    def check_mainloop(self):
+        if self.is_running:
+            # Do something while mainloop is running
+            self.root.after(100, self.check_mainloop)  # Check again after 100 milliseconds
+
+    def AllforOne(self):
+        self.title.destroy()
+        self.title2.destroy()
+        self.title3.destroy()
+        self.button1.destroy()
+        self.button2.destroy()
+        self.button3.destroy()
+        self.button4.destroy()
+        self.exit_button.destroy()
+
+    def coin(self):
+        self.title.destroy()
+        self.title2.destroy()
+        self.title3.destroy()
+        self.button1.destroy()
+        self.button2.destroy()
+        self.button3.destroy()
+        self.button4.destroy()
+        self.exit_button.destroy()
+        self.title = tk.Label(self.root, text="Welcome to our Coin Game", font=('Courier', 30),bg='#ADD8E6')
+        self.title.pack(padx=30, pady=30)
+
+    def back(self):
+        self.exit_button.destroy()
+        self.AllforOne()
+        self.menu()
+
+
+mina = MHA()
+mina.menu()
+
+
+
